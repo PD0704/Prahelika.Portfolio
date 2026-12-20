@@ -1,0 +1,55 @@
+﻿/* =========================================================
+   Design tokens: change a value here and it changes everywhere.
+   ========================================================= */
+:root {
+    color-scheme: light dark;
+    /* Fixed greys (the same in light and dark mode) */
+    --black: #0e0e10;
+    --black-2: #1a1a1d;
+    --grey-900: #2a2a2e;
+    --grey-700: #3a3a3f;
+    --grey-500: #8a8a91;
+    --grey-400: #a1a1a8;
+    --grey-300: #c6c6cb;
+    --off-white: #f5f5f6;
+    --white: #ffffff;
+    /* Page colours: first value = light mode, second = dark mode */
+    --bg: light-dark(#f6f6f7, #0e0e10);
+    --ink: light-dark(#111113, #f2f2f3);
+    --mute: light-dark(#5c5c62, #a1a1a8);
+    --line: light-dark(#e1e1e4, #2a2a2e);
+    --card: light-dark(#ffffff, #18181b);
+    --chip: light-dark(#ececef, #242428);
+    --accent: light-dark(#111113, #f5f5f6); /* the highlight colour */
+    --on-accent: light-dark(#ffffff, #0e0e10); /* text on top of the highlight */
+    /* Type */
+    --font-head: Sora, Inter, system-ui, sans-serif;
+    --font-body: Inter, system-ui, sans-serif;
+    --text: 16.5px;
+    --h1: clamp(44px, 7vw, 84px);
+    --h2: clamp(30px, 4.4vw, 46px);
+    --h3: clamp(20px, 2.2vw, 24px);
+    /* Shape, spacing and motion */
+    --radius-s: 10px;
+    --radius: 20px;
+    --pill: 999px;
+    --gap: 24px;
+    --max: 1240px;
+    --section-pad: clamp(60px, 8vw, 104px);
+    --ease: .25s ease;
+}
+
+/* Dark bands re-define the page colours, so every component
+   inside them switches to white-on-black by itself. */
+.band-dark {
+    --bg: var(--black);
+    --ink: var(--off-white);
+    --mute: var(--grey-400);
+    --line: var(--grey-900);
+    --card: var(--black-2);
+    --chip: var(--grey-900);
+    --accent: var(--white);
+    --on-accent: var(--black);
+    background: var(--bg);
+    color: var(--ink);
+}

@@ -8,3 +8,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 - Shared layout with a sticky navigation bar, footer and scroll progress line.
 - Skip-to-content link for keyboard users.
+- Design tokens for colours, type, spacing and motion, with light and dark mode.
+- Reusable button, chip, card and tag styles.
