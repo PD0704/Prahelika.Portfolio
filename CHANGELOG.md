@@ -10,3 +10,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Skip-to-content link for keyboard users.
 - Design tokens for colours, type, spacing and motion, with light and dark mode.
 - Reusable button, chip, card and tag styles.
+- Hero section with name, role, intro, buttons, focus switch, 3D view placeholder and stats row.
