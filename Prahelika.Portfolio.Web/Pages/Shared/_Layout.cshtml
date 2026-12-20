@@ -7,13 +7,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     @await RenderSectionAsync("Head", required: false)
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <nav class="nav" aria-label="Main">
+    <nav class="nav band-dark" aria-label="Main">
         <div class="wrap nav-inner">
             <a class="me" href="/"><i aria-hidden="true"></i>Prahelika Dutta</a>
             <div class="links">
@@ -30,7 +32,7 @@
         @RenderBody()
     </main>
 
-    <footer class="footer">
+    <footer class="footer band-dark">
         <div class="wrap">© @DateTime.Now.Year Prahelika Dutta · Built with ASP.NET Core</div>
     </footer>
 
