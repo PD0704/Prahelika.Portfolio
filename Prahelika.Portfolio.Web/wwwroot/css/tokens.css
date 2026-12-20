@@ -53,3 +53,11 @@
     background: var(--bg);
     color: var(--ink);
 }
+
+/* Wide screens get a little more room.
+   Only the token changes, and every .wrap follows it. */
+@media (min-width: 1600px) {
+    :root {
+        --max: 1360px;
+    }
+}
