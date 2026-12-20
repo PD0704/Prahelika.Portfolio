@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Prahelika.Portfolio.Tests/Prahelika.Portfolio.Tests.csproj" Id="90c62511-a8c8-4503-97a9-49f65bbf9b2b" />
+  <Project Path="Prahelika.Portfolio.Web/Prahelika.Portfolio.Web.csproj" />
+</Solution>
