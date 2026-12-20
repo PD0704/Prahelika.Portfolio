@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prahelika Dutta — Portfolio</title>
+<meta name="claude:search" content="Personal career portfolio of a software developer working in .NET and XR (Unity, AR). Visitors orbit a 3D AR-style scene, switch the page focus between .NET and XR, hover experience and projects to reveal details, and find contact links. Monochrome design in black, greys and white, like an interactive developer portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#0e0e10);--ink:light-dark(#111113,#f2f2f3);--mute:light-dark(#5c5c62,#a1a1a8);--line:light-dark(#e1e1e4,#2a2a2e);--card:light-dark(#ffffff,#18181b);--chip:light-dark(#ececef,#242428);--dark:#0e0e10;--dark2:#1a1a1d;--sand:#f5f5f6;--coral:light-dark(#111113,#f5f5f6);--coral-ink:light-dark(#111113,#f5f5f6)}
+nav,.hero,#projects,footer{--coral:#ffffff;--coral-ink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);margin-bottom:12px}
+a{color:inherit}a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(60px,8vw,104px) 0}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 36px}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.js .rv.in{opacity:1;transform:none}
+[data-k]{transition:opacity .4s ease,filter .4s ease}body[data-f=net] [data-k=xr],body[data-f=xr] [data-k=net]{opacity:.22;filter:grayscale(1)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:10;background:var(--dark);color:var(--sand);border-bottom:1px solid #333337}
+nav .wrap{display:flex;align-items:center;gap:20px;height:62px}
+nav .me{font-family:Sora;font-weight:700;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+nav .me i{width:10px;height:10px;border-radius:50%;background:var(--coral);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(255,255,255,.25)}}
+nav .links{display:flex;gap:20px;overflow-x:auto;white-space:nowrap}
+nav .links a{text-decoration:none;color:#c6c6cb;font-size:15px;padding:10px 0;background:linear-gradient(var(--coral),var(--coral)) 0 88%/0 2px no-repeat;transition:background-size .3s ease,color .2s}
+nav .links a:hover{color:var(--sand);background-size:100% 2px}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--coral)}
+@media(max-width:560px){nav .links a:nth-child(-n+2){display:none}}
+</style>
+<nav><div class="wrap"><a class="me" href="#top"><i></i>Prahelika Dutta</a><div class="links"><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div><span class="prog" id="prog"></span></nav>
+
+<style>
+.hero{background:var(--dark);color:var(--sand);padding:clamp(44px,6vw,80px) 0 0;overflow:hidden}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,60px);align-items:center}
+.hi{font-size:15px;font-weight:600;color:#a1a1a8;margin-bottom:14px}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:.98;font-weight:800;letter-spacing:-.02em}
+.role{font-family:Sora;font-size:clamp(19px,2.3vw,24px);margin:18px 0 16px;color:#d6d6da}
+.role u{text-decoration:none;background:linear-gradient(var(--coral),var(--coral)) 0 92%/100% 3px no-repeat}
+.hero p{max-width:50ch;color:#b6b6bc;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--sand);color:var(--sand);transition:transform .2s ease,background .2s,color .2s,box-shadow .2s}
+.btn.solid{background:var(--coral);border-color:var(--coral);color:#0e0e10}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px -14px rgba(255,255,255,.8)}
+.btn:not(.solid):hover{background:var(--sand);color:#0e0e10}
+.btn:active{transform:scale(.97)}
+.lens{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.lens>span{font-size:14px;color:#a1a1a8}
+.seg{display:inline-flex;background:var(--dark2);border:1px solid #3a3a3f;border-radius:999px;padding:4px}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:var(--sand);font:600 14.5px Inter,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.seg button:not([aria-pressed=true]):hover{background:#38383d}
+.seg button[aria-pressed=true]{background:var(--coral);color:#0e0e10}
+.view{position:relative;height:clamp(300px,36vw,420px);border-radius:22px;background:#1c1c1f;overflow:hidden;border:1px solid #38383d}
+.view canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.rt{position:absolute;width:26px;height:26px;border:0 solid var(--coral);pointer-events:none}
+.rt.a{top:16px;left:16px;border-width:3px 0 0 3px}.rt.b{top:16px;right:16px;border-width:3px 3px 0 0}.rt.c{bottom:16px;left:16px;border-width:0 0 3px 3px}.rt.d{bottom:16px;right:16px;border-width:0 3px 3px 0}
+.view small{position:absolute;left:52px;top:18px;font-size:13px;font-weight:600;color:#d6d6da;pointer-events:none}
+.view small::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--coral);margin-right:8px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.view .hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:13px;color:#a1a1a8;pointer-events:none}
+.fallback{position:absolute;left:50%;top:46%;width:70px;height:70px;margin:-35px;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.fallback i{position:absolute;inset:0;border:2px solid var(--sand)}
+.fallback i:nth-child(1){transform:translateZ(35px)}.fallback i:nth-child(2){transform:rotateY(180deg) translateZ(35px)}.fallback i:nth-child(3){transform:rotateY(90deg) translateZ(35px)}.fallback i:nth-child(4){transform:rotateY(-90deg) translateZ(35px)}
+@keyframes spin{from{transform:perspective(600px) rotateX(-20deg) rotateY(0)}to{transform:perspective(600px) rotateX(-20deg) rotateY(360deg)}}
+.hero .ai{max-width:none;margin:10px 4px 0 0;font-size:13px;color:#8a8a91;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(40px,5vw,64px);border-top:1px solid #38383d}
+.stats div{padding:26px 22px 30px;border-left:1px solid #38383d;transition:background .3s}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats div:hover{background:#1c1c1f}
+.stats b{display:block;font-family:Sora;font-size:clamp(22px,2.6vw,30px);color:var(--sand)}
+.stats b em{font-style:normal;color:#8e8e95}
+.stats span{font-size:15px;color:#a1a1a8}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stats div{border-left:0;padding-left:0;border-top:1px solid #38383d}.stats div:first-child{border-top:0}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="hi">Hello, I'm</div>
+      <h1>Prahelika Dutta</h1>
+      <div class="role">Software Developer · <u>.NET</u> and <u>XR</u></div>
+      <p>I build backends, web apps and desktop tools in C# and ASP.NET Core, and AR apps in Unity. Over about three years I've delivered software for clients in India, Europe and the US.</p>
+      <div class="btns"><a class="btn solid" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+      <div class="lens"><span>Focus the page on</span><div class="seg" role="group" aria-label="Focus the page on"><button type="button" data-f="all" aria-pressed="true">Both</button><button type="button" data-f="net" aria-pressed="false">.NET</button><button type="button" data-f="xr" aria-pressed="false">XR</button></div></div>
+    </div>
+    <div>
+      <div class="view" id="view"><div class="fallback"><i></i><i></i><i></i><i></i></div><span class="rt a"></span><span class="rt b"></span><span class="rt c"></span><span class="rt d"></span><small id="vstat">Surface detected</small><span class="hint" id="vhint"></span></div>
+      <p class="ai">Built with the help of AI.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div data-k="net"><b><em>.NET</em> · about 2 years</b><span>ASP.NET Core, MVC migration, WinForms CAD tooling</span></div>
+    <div data-k="xr"><b><em>XR</em> · about 1 year</b><span>Unity, AR Foundation and Vuforia on iOS and Android</span></div>
+    <div><b>Open to roles</b><span>Based in India · on-site, hybrid or remote</span></div>
+  </div>
+</div></header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px)}
+.about p{margin:0 0 14px;max-width:66ch}
+.about p:first-child{font-size:clamp(18px,1.8vw,20px)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="wrap">
+  <div class="about">
+    <h2>Two tracks, one engineer</h2>
+    <div>
+      <p>My base is C# and .NET: ASP.NET Core APIs and web apps, MVC-to-Core migrations and WinForms desktop tools. On top of that I build AR in Unity, with AR Foundation and Vuforia, for real devices.</p>
+      <p>I have delivered international client work on my own, led a small team and mentored developers through a framework migration. I want to bring both skills together in automotive and industrial R&amp;D: virtual prototyping, design reviews, simulation and AR for service and training.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#skills{padding-top:0}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.track{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3vw,34px);transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.track:hover{border-color:var(--coral);box-shadow:0 22px 44px -28px rgba(0,0,0,.35)}
+.track .tt{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.track .tt span{font-family:Sora;font-weight:700;font-size:14px;background:var(--dark);color:var(--sand);border-radius:10px;padding:6px 10px}
+.track h3{font-size:24px}
+.track>p{color:var(--mute);margin:0 0 4px}
+.grp{margin-top:18px}
+.grp h4{margin:0 0 8px;font:600 14px Inter,sans-serif;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:7px 13px;border-radius:999px;background:var(--chip);font-size:14.5px;transition:transform .2s ease,background .2s,color .2s}
+.chips span:hover{transform:translateY(-2px) scale(1.07);background:var(--coral);color:var(--bg)}
+.chips.learn span{background:none;border:1.5px dashed var(--coral-ink);color:var(--coral-ink)}
+@media(max-width:820px){.tracks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lead">Production .NET engineering and hands-on AR development, side by side.</p>
+  <div class="tracks" id="tracks"></div>
+</div></section>
+
+<style>
+#experience{background:var(--card);border-block:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(20px,4vw,60px)}
+.job .side h3{font-size:22px}
+.job .side p{color:var(--mute);margin:8px 0 0}
+.wp{border-top:1px solid var(--line);padding:18px 18px;margin:0 -18px;border-radius:16px;cursor:default;transition:background .3s ease,transform .3s ease}
+.wp:first-child{border-top-color:transparent}
+.wp:hover,.wp:focus-within,.wp.open{background:var(--bg);border-top-color:transparent}
+.wp:hover+.wp,.wp.open+.wp{border-top-color:transparent}
+.wp .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.wp h4{font-size:20px;transition:color .2s}
+.wp:hover h4{color:var(--coral-ink)}
+.wp .tag{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--dark);color:var(--sand)}
+.wp .sum{grid-column:1/-1;color:var(--mute);font-size:15.5px}
+.more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s ease,opacity .35s ease}
+.more>div{overflow:hidden}
+.wp:hover .more,.wp:focus-within .more,.wp.open .more{grid-template-rows:1fr;opacity:1}
+.wp .more p{margin:12px 0 8px;max-width:72ch}
+.wp .st{font-size:14px;font-weight:600;color:var(--coral-ink)}
+.hint2{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <p class="lead">Client projects I built or led as a professional developer. Hover over one, or tap it, to see the details.</p>
+  <div class="job">
+    <div class="side"><h3>Software Developer</h3><p>Pune · about 3 years, to April 2026</p><p>About 2 years in ASP.NET Core and WinForms, about 1 year in Unity and AR.</p></div>
+    <div id="work"></div>
+  </div>
+</div></section>
+
+<style>
+#projects{background:var(--dark);color:var(--sand)}
+#projects .lead{color:#a1a1a8}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.proj{background:var(--dark2);border:1px solid #3a3a3f;border-radius:22px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:12px;transition:transform .3s ease,border-color .3s,box-shadow .3s}
+.proj:hover,.proj:focus-within,.proj.open{border-color:var(--coral);box-shadow:0 26px 50px -30px rgba(255,255,255,.22)}
+.proj .status{font-size:13px;font-weight:600;color:var(--coral)}
+.proj h3{font-size:clamp(22px,2.4vw,28px)}
+.proj>p{margin:0;color:#c6c6cb}
+.proj .more ul{margin:4px 0 0;padding-left:18px;font-size:15px;color:#e0e0e4}
+.proj .more li{margin:4px 0}
+.proj:hover .more,.proj:focus-within .more,.proj.open .more{grid-template-rows:1fr;opacity:1}
+.peek{font-size:13.5px;color:#8a8a91;transition:opacity .3s}
+.proj:hover .peek,.proj.open .peek{opacity:0;height:0;overflow:hidden}
+.plinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.plinks a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid #4a4a50;text-decoration:none;font-weight:600;font-size:14.5px;transition:background .2s,color .2s,border-color .2s}
+.plinks a:hover{background:var(--coral);border-color:var(--coral);color:#0e0e10}
+.plinks a i{font-style:normal;margin-left:6px;display:inline-block;transition:transform .2s}
+.plinks a:hover i{transform:translate(3px,-3px)}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <p class="lead">Personal work. Hover over a card to see what's inside, and use the links to try it or read the code.</p>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.edu div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s ease,border-color .25s}
+.edu div:hover{transform:translateY(-5px);border-color:var(--coral)}
+.edu h3{font-size:19px}
+.edu p{color:var(--mute);margin:8px 0 0}
+.edu b{display:inline-block;margin-top:12px;font-family:Sora;font-size:22px;color:var(--coral-ink)}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="education"><div class="wrap">
+  <h2>Education and languages</h2>
+  <div class="edu">
+    <div><h3>Master of Computer Applications</h3><p>Bharati Vidyapeeth Institute of Management and Entrepreneurship Development (IMED), Pune</p><b>9.3 CGPA</b></div>
+    <div><h3>BSc in Information Technology</h3><p>Pillai College of Arts, Commerce and Science, New Panvel</p><b>8.67 CGPA</b></div>
+    <div><h3>Languages</h3><p>English, Hindi, Bengali, Assamese</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--dark);color:var(--sand);--coral:#ffffff;border-top:1px solid #2a2a2e}
+#contact h2{font-size:clamp(36px,6vw,64px);font-weight:800}
+#contact .lead{color:#a1a1a8}
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.citem{background:var(--dark2);border:1px solid #2e2e33;color:var(--sand);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;transition:transform .25s ease,box-shadow .25s,border-color .25s,background .25s}
+.citem:hover{transform:translateY(-6px);border-color:#fff;background:#212125;box-shadow:0 22px 40px -24px rgba(255,255,255,.25)}
+.citem span{font-size:14px;color:#a1a1a8}
+.citem a{font-weight:600;font-size:17px;overflow-wrap:anywhere;text-decoration:none}
+.citem a:hover{text-decoration:underline;text-underline-offset:4px}
+.citem button{align-self:start;margin-top:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#0e0e10;font:600 14px Inter,sans-serif;cursor:pointer;transition:transform .2s}
+.citem button:hover{transform:scale(1.05)}
+.outside{margin-top:40px;padding-top:24px;border-top:1px solid #2e2e33;font-size:16px;max-width:70ch;color:#c6c6cb}
+.outside a{font-weight:700;color:#fff}
+footer{background:var(--dark);color:#8a8a91;font-size:14px;padding:0 0 28px}
+</style>
+<section id="contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p class="lead">I'm looking for .NET developer and XR roles. Email or LinkedIn is the quickest way to reach me.</p>
+  <div class="clist" id="clist"></div>
+  <div class="outside">When I'm away from the screen, I'm usually behind a camera, chasing light and framing scenes. See what I've shot on <a href="https://www.instagram.com/prahelika04/" target="_blank" rel="noopener">Instagram @prahelika04 ↗</a></div>
+</div></section>
+<footer><div class="wrap">© 2026 Prahelika Dutta</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = matchMedia("(hover: hover)").matches;
+
+const tracks = [
+  {k:"net", tag:".NET", t:"Engineering", d:"Backends, web apps and desktop tools in C#.", g:[
+    ["Languages and frameworks",["C#",".NET","ASP.NET Core","Minimal APIs","Razor Pages","ASP.NET MVC","WinForms"]],
+    ["Integrations",["REST APIs","Swagger / OpenAPI","Payment gateways","SQL Server","devDept"]],
+    ["Delivery",["Git and GitHub","NuGet publishing"]],
+    ["Currently learning",["GitHub Actions CI/CD"],true]]},
+  {k:"xr", tag:"XR", t:"Development", d:"AR apps in Unity that run on real phones.", g:[
+    ["Engines and SDKs",["Unity","AR Foundation","Vuforia","Image tracking","ZXing QR"]],
+    ["Platforms",["Android","iOS"]]]}
+];
+document.getElementById("tracks").innerHTML = tracks.map(k => `<div class="track" data-k="${k.k}"><div class="tt"><span>${k.tag}</span><h3>${k.t}</h3></div><p>${k.d}</p>${k.g.map(([h,c,l]) => `<div class="grp"><h4>${h}</h4><div class="chips${l?" learn":""}">${c.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>`).join("")}</div>`).join("");
+
+const work = [
+  {n:"ProArc", k:".NET", sum:"CNC cutting-instruction generator for JSW Steel, USA", d:"A .NET Core tool that generates machine-readable cutting instructions for CNC machines, built for JSW Steel in Texas, USA.", s:".NET Core · C#"},
+  {n:"Urja Renderfarm", k:".NET", sum:"Render-farm platform with sign-on and payments", d:"ASP.NET Core platform for a render farm, with single sign-on, third-party API integration, CCAvenue payments and SquidNet render management.", s:"ASP.NET Core · CCAvenue · SquidNet"},
+  {n:"Centrifugal Fan", k:".NET", sum:"MVC to ASP.NET Core migration, with team mentoring", d:"Migrated an engineering application from ASP.NET MVC to ASP.NET Core, and mentored the team through the move.", s:"ASP.NET MVC → ASP.NET Core"},
+  {n:"Batimat", k:".NET", sum:"DWG and PDF drawing tool for a client in Austria", d:"WinForms tool for DWG and PDF drawings, built with devDept for Batimat Insulations in Austria, with a proprietary encrypted file format and a license-key system.", s:"WinForms · C# · devDept · licensing"},
+  {n:"SurveyAR", k:"XR", sum:"Augmented-reality field-survey app for iOS", d:"An augmented-reality app for field surveys on iOS. I built it in Unity with Vuforia during my year focused on AR development.", s:"Unity · Vuforia · iOS"}
+];
+document.getElementById("work").innerHTML = work.map(w => `<div class="wp" tabindex="0" data-k="${w.k==="XR"?"xr":"net"}"><div class="hd"><h4>${w.n}</h4><span class="tag">${w.k}</span><div class="sum">${w.sum}</div></div><div class="more"><div><p>${w.d}</p><div class="st">${w.s}</div></div></div></div>`).join("");
+
+const projects = [
+  {k:"net", n:"Prahelika.Calculators", st:".NET · Released, v1.4.0", d:"An open-source C# calculator library on NuGet, with a public API and a website.", b:[
+    "Basic, scientific, finance, Indian finance (FD, RD, PPF, GST, income tax), loan, statistics, unit, date and programmer calculators",
+    "Stable NuGet releases, published automatically from GitHub",
+    "ASP.NET Core 10 Minimal API with Swagger, clear error responses, rate limiting and a health check",
+    "Razor Pages website with dark mode, history and an on-screen keypad"],
+   l:[["Live site","https://prahelika-calculators.onrender.com"],["API","https://prahelika-calculators-api.onrender.com"],["GitHub","https://github.com/PD0704/Prahelika.Calculators"],["NuGet","https://www.nuget.org/packages/Prahelika.Calculators"]]},
+  {k:"xr", n:"AR Business Card", st:"XR · In progress", d:"Scan a business card or its QR code and an AR profile appears on it.", b:[
+    "Action buttons on the card for LinkedIn, portfolio, resume and save contact",
+    "Built with Unity, AR Foundation and Vuforia",
+    "ZXing for QR code scanning"],
+   l:[["GitHub profile","https://github.com/PD0704"]]}
+];
+document.getElementById("pgrid").innerHTML = projects.map(p => `<article class="proj" tabindex="0" data-k="${p.k}"><div class="status">${p.st}</div><h3>${p.n}</h3><p>${p.d}</p><div class="peek">${canHover?"Hover for details":"Tap for details"}</div><div class="more"><div><ul>${p.b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><div class="plinks">${p.l.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${t}<i>↗</i></a>`).join("")}</div></article>`).join("");
+
+if (!canHover) {
+  document.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const box = e.target.closest(".wp,.proj"); if (box) box.classList.toggle("open");
+  });
+}
+
+const contact = [
+  ["Email", "mailto:prahelikadutta98pd@outlook.com", "prahelikadutta98pd@outlook.com", true],
+  ["LinkedIn", "https://www.linkedin.com/in/prahelikadutta/", "linkedin.com/in/prahelikadutta", false],
+  ["GitHub", "https://github.com/PD0704", "github.com/PD0704", false]
+];
+const cl = document.getElementById("clist");
+cl.innerHTML = contact.map(([lab,href,txt,copy],i) => `<div class="citem"><span>${lab}</span><a href="${esc(href)}" target="_blank" rel="noopener">${esc(txt)}</a>${copy?`<button type="button" data-i="${i}">Copy email</button>`:""}</div>`).join("");
+cl.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  try { await navigator.clipboard.writeText(contact[b.dataset.i][2]); b.textContent = "Copied"; }
+  catch { b.textContent = "Select and copy"; }
+  setTimeout(() => b.textContent = "Copy email", 1800);
+});
+
+const seg = document.querySelector(".seg");
+seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  if (b.dataset.f === "all") delete document.body.dataset.f; else document.body.dataset.f = b.dataset.f;
+});
+
+const prog = document.getElementById("prog");
+const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%"; };
+addEventListener("scroll", onScroll, {passive: true}); onScroll();
+
+const els = document.querySelectorAll("section .wrap > *, .track, .proj, .wp, .edu div, .citem");
+if (calm || !("IntersectionObserver" in window)) document.documentElement.classList.remove("js");
+else {
+  els.forEach(el => el.classList.add("rv"));
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold: .1});
+  els.forEach(el => io.observe(el));
+  setTimeout(() => els.forEach(el => el.classList.add("in")), 4000);
+}
+
+if (!calm && canHover) {
+  document.querySelectorAll(".track, .proj").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
+    });
+    card.addEventListener("pointerleave", () => card.style.transform = "");
+  });
+}
+
+const view = document.getElementById("view"), vstat = document.getElementById("vstat"), vhint = document.getElementById("vhint");
+if (window.THREE) {
+  try {
+    const T = THREE;
+    const renderer = new T.WebGLRenderer({antialias: true, alpha: true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    view.querySelector(".fallback").remove();
+    view.prepend(renderer.domElement);
+    renderer.domElement.setAttribute("role", "img");
+    renderer.domElement.setAttribute("aria-label", "Interactive 3D scene: drag to orbit, tap the floor to place an anchor");
+    vhint.textContent = "Drag to orbit · tap the floor to place an anchor";
+
+    const sand = new T.Color("#8e8e95"), coral = new T.Color("#ffffff");
+    const scene = new T.Scene();
+    const cam = new T.PerspectiveCamera(40, 1, .1, 100);
+    const grid = new T.GridHelper(26, 26, sand, sand);
+    grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+    const lineMat = new T.LineBasicMaterial({color: sand});
+    const coralMat = new T.LineBasicMaterial({color: coral});
+
+    const obj = new T.Group();
+    obj.add(new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(1.4, 1.4, 1.4)), lineMat));
+    const ico = new T.LineSegments(new T.EdgesGeometry(new T.IcosahedronGeometry(.55, 0)), coralMat);
+    obj.add(ico); scene.add(obj);
+    const shadow = new T.Mesh(new T.CircleGeometry(1, 48), new T.MeshBasicMaterial({color: coral, transparent: true, opacity: .14}));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = .01; scene.add(shadow);
+
+    const floor = new T.Mesh(new T.PlaneGeometry(40, 40), new T.MeshBasicMaterial({visible: false}));
+    floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+    const anchors = [];
+    const ray = new T.Raycaster(), ptr = new T.Vector2();
+    const place = p => {
+      const g = new T.Group(), s = .28 + Math.random() * .22;
+      const box = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(s, s, s)), coralMat);
+      box.position.y = s / 2; g.add(box);
+      const ring = new T.Mesh(new T.RingGeometry(.3, .36, 48), new T.MeshBasicMaterial({color: coral, transparent: true, opacity: .9, side: T.DoubleSide}));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = .02; g.add(ring);
+      g.position.set(p.x, 0, p.z); g.scale.setScalar(.01); g.userData = {t0: performance.now(), ring, box};
+      scene.add(g); anchors.push(g);
+      if (anchors.length > 6) scene.remove(anchors.shift());
+      vstat.textContent = `Anchors placed: ${anchors.length}`;
+    };
+
+    let theta = .7, phi = 1.05, down = null, moved = 0, idle = 0, hover = null;
+    const cv = renderer.domElement;
+    const setPtr = e => { const r = cv.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); };
+    cv.addEventListener("pointerdown", e => { down = {x: e.clientX, y: e.clientY}; moved = 0; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener("pointermove", e => {
+      setPtr(e); hover = true;
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      moved += Math.abs(dx) + Math.abs(dy);
+      theta -= dx * .008; phi = Math.min(1.4, Math.max(.45, phi - dy * .006));
+      down = {x: e.clientX, y: e.clientY}; idle = performance.now();
+    });
+    cv.addEventListener("pointerleave", () => hover = null);
+    cv.addEventListener("pointerup", e => {
+      if (down && moved < 6) { setPtr(e); ray.setFromCamera(ptr, cam); const hit = ray.intersectObject(floor)[0]; if (hit) place(hit.point); }
+      down = null; idle = performance.now();
+    });
+
+    const reticle = new T.Mesh(new T.RingGeometry(.22, .27, 40), new T.MeshBasicMaterial({color: sand, transparent: true, opacity: .7, side: T.DoubleSide}));
+    reticle.rotation.x = -Math.PI / 2; reticle.visible = false; scene.add(reticle);
+
+    const size = () => { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+    const ro = new ResizeObserver(size); ro.observe(view); size();
+
+    let on = true;
+    new IntersectionObserver(([en]) => on = en.isIntersecting).observe(view);
+    const loop = now => {
+      requestAnimationFrame(loop);
+      if (!on) return;
+      const t = now / 1000;
+      if (!calm && !down && now - idle > 2500) theta += .0025;
+      cam.position.set(Math.sin(theta) * Math.sin(phi) * 7, Math.cos(phi) * 7 + .6, Math.cos(theta) * Math.sin(phi) * 7);
+      cam.lookAt(0, .8, 0);
+      obj.position.y = calm ? 1.2 : 1.2 + Math.sin(t * 1.4) * .14;
+      if (!calm) { obj.rotation.y = t * .4; ico.rotation.x = t * .9; ico.rotation.z = t * .5; }
+      shadow.scale.setScalar(1 - (obj.position.y - 1.2) * .8);
+      if (hover && !down) { ray.setFromCamera(ptr, cam); const h = ray.intersectObject(floor)[0]; reticle.visible = !!h; if (h) reticle.position.set(h.point.x, .03, h.point.z); } else reticle.visible = false;
+      anchors.forEach(a => {
+        const k = Math.min(1, (now - a.userData.t0) / 380);
+        a.scale.setScalar(.01 + (1 - (1 - k) ** 3) * .99);
+        const p = ((now - a.userData.t0) / 1400) % 1;
+        a.userData.ring.scale.setScalar(1 + p * .9); a.userData.ring.material.opacity = .9 * (1 - p);
+        if (!calm) a.userData.box.rotation.y = t * .8;
+      });
+      renderer.render(scene, cam);
+    };
+    requestAnimationFrame(loop);
+  } catch (err) { vhint.textContent = ""; }
+}
+}
+</script>
+</body>
+</html>
