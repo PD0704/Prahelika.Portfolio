@@ -11,3 +11,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Design tokens for colours, type, spacing and motion, with light and dark mode.
 - Reusable button, chip, card and tag styles.
 - Hero section with name, role, intro, buttons, focus switch, 3D view placeholder and stats row.
+- Responsive layout for phones from 360 px wide up to large screens.
