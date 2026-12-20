@@ -264,10 +264,263 @@ a {
         color: var(--mute);
     }
 
-.demo {
+/* ---------- Hero ---------- */
+.hero {
+    padding: clamp(44px, 6vw, 80px) 0 0;
+    overflow: hidden;
+}
+
+.hero-top {
     display: grid;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: center;
+}
+
+.hello {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mute);
+}
+
+.role {
+    margin: 18px 0 16px;
+    font-family: var(--font-head);
+    font-size: clamp(19px, 2.3vw, 24px);
+    color: var(--grey-300);
+}
+
+    .role u {
+        text-decoration: none;
+        background: linear-gradient(var(--accent), var(--accent)) 0 92% / 100% 3px no-repeat;
+    }
+
+.intro {
+    max-width: 50ch;
+    margin: 0 0 28px;
+    color: var(--mute);
+}
+
+/* Focus switch (it starts working in task 3.2) */
+.lens {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
     margin-top: 28px;
+}
+
+    .lens > span {
+        font-size: 14px;
+        color: var(--mute);
+    }
+
+.seg {
+    display: inline-flex;
+    padding: 4px;
+    border-radius: var(--pill);
+    background: var(--card);
+    border: 1px solid var(--grey-700);
+}
+
+    .seg button {
+        min-height: 40px;
+        padding: 0 18px;
+        border: 0;
+        border-radius: var(--pill);
+        background: none;
+        color: var(--ink);
+        font: 600 14.5px var(--font-body);
+        cursor: pointer;
+        transition: background var(--ease), color var(--ease);
+    }
+
+        .seg button:not([aria-pressed="true"]):hover {
+            background: var(--grey-900);
+        }
+
+        .seg button[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+
+/* 3D view box (the real scene comes in task 3.4) */
+.view {
+    position: relative;
+    height: clamp(300px, 36vw, 420px);
+    border-radius: 22px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--grey-700);
+}
+
+.corner {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border: 0 solid var(--accent);
+    pointer-events: none;
+}
+
+    .corner.tl {
+        top: 16px;
+        left: 16px;
+        border-width: 3px 0 0 3px;
+    }
+
+    .corner.tr {
+        top: 16px;
+        right: 16px;
+        border-width: 3px 3px 0 0;
+    }
+
+    .corner.bl {
+        bottom: 16px;
+        left: 16px;
+        border-width: 0 0 3px 3px;
+    }
+
+    .corner.br {
+        bottom: 16px;
+        right: 16px;
+        border-width: 0 3px 3px 0;
+    }
+
+.view-status {
+    position: absolute;
+    top: 18px;
+    left: 52px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--grey-300);
+    pointer-events: none;
+}
+
+    .view-status::before {
+        content: "";
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: blink 1.6s ease-in-out infinite;
+    }
+
+@keyframes blink {
+    50% {
+        opacity: .2;
+    }
+}
+
+.cube {
+    position: absolute;
+    left: 50%;
+    top: 46%;
+    width: 70px;
+    height: 70px;
+    margin: -35px;
+    transform-style: preserve-3d;
+    animation: spin 14s linear infinite;
+}
+
+    .cube i {
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--grey-300);
+    }
+
+        .cube i:nth-child(1) {
+            transform: translateZ(35px);
+        }
+
+        .cube i:nth-child(2) {
+            transform: rotateY(180deg) translateZ(35px);
+        }
+
+        .cube i:nth-child(3) {
+            transform: rotateY(90deg) translateZ(35px);
+        }
+
+        .cube i:nth-child(4) {
+            transform: rotateY(-90deg) translateZ(35px);
+        }
+
+@keyframes spin {
+    from {
+        transform: perspective(600px) rotateX(-20deg) rotateY(0);
+    }
+
+    to {
+        transform: perspective(600px) rotateX(-20deg) rotateY(360deg);
+    }
+}
+
+.ai-note {
+    margin: 10px 4px 0 0;
+    font-size: 13px;
+    color: var(--grey-500);
+    text-align: right;
+}
+
+/* Stats row */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--grey-700);
+}
+
+    .stats > div {
+        padding: 26px 22px 30px;
+        border-left: 1px solid var(--grey-700);
+        transition: background var(--ease);
+    }
+
+        .stats > div:first-child {
+            border-left: 0;
+            padding-left: 0;
+        }
+
+        .stats > div:hover {
+            background: var(--card);
+        }
+
+    .stats b {
+        display: block;
+        font-family: var(--font-head);
+        font-size: clamp(22px, 2.6vw, 30px);
+    }
+
+    .stats em {
+        font-style: normal;
+        color: var(--grey-500);
+    }
+
+    .stats span {
+        font-size: 15px;
+        color: var(--mute);
+    }
+
+@media (max-width: 860px) {
+    .hero-top {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+        .stats > div {
+            border-left: 0;
+            padding-left: 0;
+            border-top: 1px solid var(--grey-700);
+        }
+
+            .stats > div:first-child {
+                border-top: 0;
+            }
 }
 
 /* ---------- Respect "reduce motion" ---------- */
