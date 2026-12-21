@@ -453,6 +453,30 @@ a {
     text-align: right;
 }
 
+.view canvas {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    touch-action: pan-y;
+    cursor: grab;
+}
+
+    .view canvas:active {
+        cursor: grabbing;
+    }
+
+.view-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--mute);
+    pointer-events: none;
+}
+
 /* Stats row */
 .stats {
     display: grid;
