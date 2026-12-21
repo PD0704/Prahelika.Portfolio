@@ -1,25 +1,15 @@
-﻿using System.Text.Json;
+﻿using Prahelika.Portfolio.Web.Models;
+using Prahelika.Portfolio.Web.Services;
+using System.Text.Json;
 using System.Text.Json.Serialization;
-using Prahelika.Portfolio.Web.Models;
 
 namespace Prahelika.Portfolio.Tests.Content;
 
 public class PortfolioFileTests
 {
-    // Same rules the site will use in task 2.3
-    private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
-    {
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) },
-        RespectNullableAnnotations = true,           // a missing required text fails
-        RespectRequiredConstructorParameters = true  // a missing field fails
-    };
-
-    private static PortfolioContent Load()
-    {
-        var path = Path.Combine(AppContext.BaseDirectory, "Content", "portfolio.json");
-        var json = File.ReadAllText(path);
-        return JsonSerializer.Deserialize<PortfolioContent>(json, Options)!;
-    }
+    private static PortfolioContent Load() =>
+        PortfolioContentLoader.Load(
+            Path.Combine(AppContext.BaseDirectory, "Content", "portfolio.json"));
 
     [Fact]
     public void File_loads_into_the_content_model()
