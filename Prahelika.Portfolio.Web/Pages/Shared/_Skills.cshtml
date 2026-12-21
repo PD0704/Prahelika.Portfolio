@@ -1,0 +1,34 @@
+﻿@model IReadOnlyList<SkillTrack>
+
+<section id="skills" class="section skills">
+    <div class="wrap">
+        <h2>Skills</h2>
+        <p class="lead">Production .NET engineering and hands-on AR development, side by side.</p>
+
+        <div class="tracks">
+            @foreach (var track in Model)
+            {
+                <div class="card track" data-k="@track.Track.Key()">
+                    <div class="track-title">
+                        <span class="tag">@track.Track.Label()</span>
+                        <h3>@track.Title</h3>
+                    </div>
+                    <p class="track-sum">@track.Summary</p>
+
+                    @foreach (var group in track.Groups)
+                    {
+                        <div class="group">
+                            <h4>@group.Heading</h4>
+                            <div class="chips">
+                                @foreach (var skill in group.Skills)
+                                {
+                                    <span class="chip @(group.Learning ? "chip-learning" : null)">@skill</span>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>

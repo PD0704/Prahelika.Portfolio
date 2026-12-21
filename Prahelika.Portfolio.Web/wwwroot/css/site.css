@@ -253,17 +253,6 @@ a {
     color: var(--mute);
 }
 
-/* ---------- Temporary placeholder sections (removed later) ---------- */
-.placeholder {
-    min-height: 80vh;
-    padding: 80px 0;
-    border-bottom: 1px dashed var(--line);
-}
-
-    .placeholder p {
-        color: var(--mute);
-    }
-
 /* ---------- Hero ---------- */
 .hero {
     padding: clamp(44px, 6vw, 80px) 0 0;
@@ -521,6 +510,293 @@ a {
             .stats > div:first-child {
                 border-top: 0;
             }
+}
+
+/* ---------- About ---------- */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(24px, 5vw, 72px);
+}
+
+    .about p {
+        margin: 0 0 14px;
+        max-width: 66ch;
+    }
+
+        .about p:first-child {
+            font-size: clamp(18px, 1.8vw, 20px);
+        }
+
+/* ---------- Skills ---------- */
+.skills {
+    padding-top: 0;
+}
+
+.tracks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.track-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.track-sum {
+    margin: 0 0 4px;
+    color: var(--mute);
+}
+
+.group {
+    margin-top: 18px;
+}
+
+    .group h4 {
+        margin: 0 0 8px;
+        font: 600 14px var(--font-body);
+        color: var(--mute);
+    }
+
+/* ---------- Experience ---------- */
+.experience {
+    background: var(--card);
+    border-block: 1px solid var(--line);
+}
+
+.job {
+    display: grid;
+    grid-template-columns: minmax(0, 270px) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 60px);
+}
+
+.job-side h3 {
+    font-size: 22px;
+}
+
+.job-side p {
+    margin: 8px 0 0;
+    color: var(--mute);
+}
+
+.exp {
+    margin: 0 -18px;
+    padding: 18px;
+    border-top: 1px solid var(--line);
+    border-radius: 16px;
+    transition: background var(--ease);
+}
+
+    .exp:first-child, .exp:hover, .exp:hover + .exp {
+        border-top-color: transparent;
+    }
+
+    .exp:hover {
+        background: var(--bg);
+    }
+
+.exp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+    align-items: center;
+}
+
+    .exp-head h3 {
+        font-size: 20px;
+    }
+
+.exp-sum {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 15.5px;
+    color: var(--mute);
+}
+
+.exp .more p {
+    margin: 12px 0 8px;
+    max-width: 72ch;
+}
+
+.exp .exp-stack {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- Projects ---------- */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.project {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+    .project h3 {
+        font-size: clamp(22px, 2.4vw, 28px);
+    }
+
+.project-status {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mute);
+}
+
+.project-sum {
+    margin: 0;
+    color: var(--mute);
+}
+
+.project ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 15px;
+}
+
+.project li {
+    margin: 4px 0;
+}
+
+.plinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+    .plinks a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: var(--pill);
+        border: 1.5px solid var(--grey-700);
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+        .plinks a:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--on-accent);
+        }
+
+    .plinks i {
+        margin-left: 6px;
+        font-style: normal;
+        transition: transform .2s ease;
+    }
+
+    .plinks a:hover i {
+        transform: translate(3px, -3px);
+    }
+
+/* ---------- Education ---------- */
+.edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.edu:hover {
+    transform: translateY(-5px);
+}
+
+.edu h3 {
+    font-size: 19px;
+}
+
+.edu p {
+    margin: 8px 0 0;
+    color: var(--mute);
+}
+
+.edu .edu-score {
+    margin-top: 12px;
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* ---------- Contact ---------- */
+.contact h2 {
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+    .contact-card:hover {
+        transform: translateY(-6px);
+    }
+
+    .contact-card span {
+        font-size: 14px;
+        color: var(--mute);
+    }
+
+    .contact-card a {
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+.btn-small {
+    align-self: flex-start;
+    min-height: 40px;
+    margin-top: 8px;
+    padding: 0 16px;
+    font-size: 14px;
+}
+
+.outside {
+    max-width: 70ch;
+    margin: 40px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--grey-300);
+}
+
+    .outside a {
+        font-weight: 700;
+        color: var(--ink);
+    }
+
+/* ---------- Sections stack on tablets and phones ---------- */
+@media (max-width: 860px) {
+    .about, .tracks, .job, .project-grid, .edu-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /* ---------- Small phones ---------- */
