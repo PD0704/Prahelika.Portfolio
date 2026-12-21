@@ -14,3 +14,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Responsive layout for phones from 360 px wide up to large screens.
 - About, skills, experience, projects, education and contact sections, all built from portfolio.json.
 - Experience rows and project cards reveal their details on hover, tap or keyboard focus.
+- Focus switch (Both, .NET, XR) dims the other track across the page.
+- Links ending in ?focus=net or ?focus=xr open the page focused on that track.
