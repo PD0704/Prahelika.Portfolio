@@ -14,3 +14,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Responsive layout for phones from 360 px wide up to large screens.
 - About, skills, experience, projects, education and contact sections, all built from portfolio.json.
 - Experience rows and project cards reveal their details on hover, tap or keyboard focus.
+- Sections ease into view while scrolling, and skill and project cards tilt under the mouse. Both switch off when the device asks for reduced motion.
