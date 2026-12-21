@@ -15,14 +15,15 @@
 
 // Tap to open details on touch screens (no hover)
 (() => {
-    if (matchMedia("(hover: hover)").matches) return;   // mouse users already have hover
+    if (matchMedia("(hover: hover)").matches) return;
 
     document.addEventListener("click", e => {
-        if (e.target.closest("a, button")) return;      // let links and buttons work normally
+        if (e.target.closest("a, button")) return;
         const box = e.target.closest(".exp, .project");
         if (box) box.classList.toggle("open");
     });
 })();
+
 // Focus switch: Both / .NET / XR
 (() => {
     const group = document.querySelector(".seg");
@@ -53,18 +54,17 @@
         if (button) apply(button.dataset.f, true);
     });
 
-    // Start from ?focus=xr in the link, or from earlier in this visit
     let start = new URLSearchParams(location.search).get("focus");
     if (!valid.includes(start)) {
         try { start = sessionStorage.getItem("focus"); } catch { start = null; }
     }
     if (valid.includes(start)) apply(start, false);
+})();
 
 // Scroll reveal and card tilt (both skipped when the device asks for reduced motion)
 (() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Reveal: watch each heading, intro and grid inside the sections
     if ("IntersectionObserver" in window) {
         const items = document.querySelectorAll(".section .wrap > *");
 
@@ -72,7 +72,7 @@
             for (const entry of entries) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("in");
-                    observer.unobserve(entry.target);   // reveal once, then stop watching
+                    observer.unobserve(entry.target);
                 }
             }
         }, { threshold: 0.1 });
@@ -83,7 +83,6 @@
         });
     }
 
-    // Tilt: only for real mouse users
     if (!matchMedia("(hover: hover)").matches) return;
 
     document.querySelectorAll(".track, .project").forEach(card => {
@@ -91,8 +90,8 @@
 
         card.addEventListener("pointermove", e => {
             const r = card.getBoundingClientRect();
-            const x = (e.clientX - r.left) / r.width - 0.5;    // -0.5 (left) to 0.5 (right)
-            const y = (e.clientY - r.top) / r.height - 0.5;    // -0.5 (top) to 0.5 (bottom)
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
             card.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
         });
 

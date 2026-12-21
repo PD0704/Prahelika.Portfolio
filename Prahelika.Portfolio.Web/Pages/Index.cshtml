@@ -8,3 +8,14 @@
 <partial name="_Projects" model="Model.Content.Projects" />
 <partial name="_Education" model="Model.Content" />
 <partial name="_Contact" model="Model.Content" />
+
+@section Scripts {
+    <!script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+            }
+        }
+    </!script>
+    <script type="module" src="~/js/ar-view.js" asp-append-version="true"></script>
+}
