@@ -3,16 +3,16 @@
 <section id="projects" class="section band-dark">
     <div class="wrap">
         <h2>Projects</h2>
-        <p class="lead">Personal work. Use the links to try it or read the code.</p>
+        <p class="lead">Personal work. Hover over a card to see what's inside, and use the links to try it or read the code.</p>
 
         <div class="project-grid">
             @foreach (var project in Model)
             {
-                <article class="card project" data-k="@project.Track.Key()">
+                <article class="card project" tabindex="0" data-k="@project.Track.Key()">
                     <p class="project-status">@project.Track.Label() · @project.Status</p>
                     <h3>@project.Name</h3>
                     <p class="project-sum">@project.Summary</p>
-
+                    <p class="peek"><span class="peek-mouse">Hover for details</span><span class="peek-touch">Tap for details</span></p>
                     <div class="more">
                         <div>
                             <ul>
