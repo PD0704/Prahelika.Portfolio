@@ -1,0 +1,208 @@
+{
+  "profile": {
+    "name": "Prahelika Dutta",
+    "title": "Software Developer",
+    "intro": "I build backends, web apps and desktop tools in C# and ASP.NET Core, and AR apps in Unity. Over about three years I've delivered software for clients in India, Europe and the US.",
+    "aboutHeading": "Two tracks, one engineer",
+    "about": [
+      "My base is C# and .NET: ASP.NET Core APIs and web apps, MVC-to-Core migrations and WinForms desktop tools. On top of that I build AR in Unity, with AR Foundation and Vuforia, for real devices.",
+      "I have delivered international client work on my own, led a small team and mentored developers through a framework migration. I want to bring both skills together in automotive and industrial R&D: virtual prototyping, design reviews, simulation and AR for service and training."
+    ]
+  },
+
+  "stats": [
+    {
+      "heading": "about 2 years",
+      "detail": "ASP.NET Core, MVC migration, WinForms CAD tooling",
+      "track": "net"
+    },
+    {
+      "heading": "about 1 year",
+      "detail": "Unity, AR Foundation and Vuforia on iOS and Android",
+      "track": "xr"
+    },
+    {
+      "heading": "Open to roles",
+      "detail": "Based in India · on-site, hybrid or remote"
+    }
+  ],
+
+  "skillTracks": [
+    {
+      "track": "net",
+      "title": "Engineering",
+      "summary": "Backends, web apps and desktop tools in C#.",
+      "groups": [
+        {
+          "heading": "Languages and frameworks",
+          "skills": [ "C#", ".NET", "ASP.NET Core", "Minimal APIs", "Razor Pages", "ASP.NET MVC", "WinForms" ]
+        },
+        {
+          "heading": "Integrations",
+          "skills": [ "REST APIs", "Swagger / OpenAPI", "Payment gateways", "SQL Server", "devDept" ]
+        },
+        {
+          "heading": "Delivery",
+          "skills": [ "Git and GitHub", "NuGet publishing" ]
+        },
+        {
+          "heading": "Currently learning",
+          "skills": [ "GitHub Actions CI/CD" ],
+          "learning": true
+        }
+      ]
+    },
+    {
+      "track": "xr",
+      "title": "Development",
+      "summary": "AR apps in Unity that run on real phones.",
+      "groups": [
+        {
+          "heading": "Engines and SDKs",
+          "skills": [ "Unity", "AR Foundation", "Vuforia", "Image tracking", "ZXing QR" ]
+        },
+        {
+          "heading": "Platforms",
+          "skills": [ "Android", "iOS" ]
+        }
+      ]
+    }
+  ],
+
+  "job": {
+    "title": "Software Developer",
+    "location": "Pune",
+    "period": "About 3 years, to April 2026",
+    "summary": "About 2 years in ASP.NET Core and WinForms, about 1 year in Unity and AR."
+  },
+
+  "experience": [
+    {
+      "name": "ProArc",
+      "track": "net",
+      "summary": "CNC cutting-instruction generator for JSW Steel, USA",
+      "details": "A .NET Core tool that generates machine-readable cutting instructions for CNC machines, built for JSW Steel in Texas, USA.",
+      "stack": ".NET Core · C#"
+    },
+    {
+      "name": "Urja Renderfarm",
+      "track": "net",
+      "summary": "Render-farm platform with sign-on and payments",
+      "details": "ASP.NET Core platform for a render farm, with single sign-on, third-party API integration, CCAvenue payments and SquidNet render management.",
+      "stack": "ASP.NET Core · CCAvenue · SquidNet"
+    },
+    {
+      "name": "Centrifugal Fan",
+      "track": "net",
+      "summary": "MVC to ASP.NET Core migration, with team mentoring",
+      "details": "Migrated an engineering application from ASP.NET MVC to ASP.NET Core, and mentored the team through the move.",
+      "stack": "ASP.NET MVC → ASP.NET Core"
+    },
+    {
+      "name": "Batimat",
+      "track": "net",
+      "summary": "DWG and PDF drawing tool for a client in Austria",
+      "details": "WinForms tool for DWG and PDF drawings, built with devDept for Batimat Insulations in Austria, with a proprietary encrypted file format and a license-key system.",
+      "stack": "WinForms · C# · devDept · licensing"
+    },
+    {
+      "name": "SurveyAR",
+      "track": "xr",
+      "summary": "Augmented-reality field-survey app for iOS",
+      "details": "An augmented-reality app for field surveys on iOS. I built it in Unity with Vuforia during my year focused on AR development.",
+      "stack": "Unity · Vuforia · iOS"
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "Prahelika.Calculators",
+      "track": "net",
+      "status": "Released, v1.4.0",
+      "summary": "An open-source C# calculator library on NuGet, with a public API and a website.",
+      "details": [
+        "Basic, scientific, finance, Indian finance (FD, RD, PPF, GST, income tax), loan, statistics, unit, date and programmer calculators",
+        "Stable NuGet releases, published automatically from GitHub",
+        "ASP.NET Core 10 Minimal API with Swagger, clear error responses, rate limiting and a health check",
+        "Razor Pages website with dark mode, history and an on-screen keypad"
+      ],
+      "links": [
+        {
+          "label": "Live site",
+          "url": "https://prahelika-calculators.onrender.com"
+        },
+        {
+          "label": "API",
+          "url": "https://prahelika-calculators-api.onrender.com"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/PD0704/Prahelika.Calculators"
+        },
+        {
+          "label": "NuGet",
+          "url": "https://www.nuget.org/packages/Prahelika.Calculators"
+        }
+      ]
+    },
+    {
+      "name": "AR Business Card",
+      "track": "xr",
+      "status": "In progress",
+      "summary": "Scan a business card or its QR code and an AR profile appears on it.",
+      "details": [
+        "Action buttons on the card for LinkedIn, portfolio, resume and save contact",
+        "Built with Unity, AR Foundation and Vuforia",
+        "ZXing for QR code scanning"
+      ],
+      "links": [
+        {
+          "label": "GitHub profile",
+          "url": "https://github.com/PD0704"
+        }
+      ]
+    }
+  ],
+
+  "education": [
+    {
+      "heading": "Master of Computer Applications",
+      "place": "Bharati Vidyapeeth Institute of Management and Entrepreneurship Development (IMED), Pune",
+      "score": "9.3 CGPA"
+    },
+    {
+      "heading": "BSc in Information Technology",
+      "place": "Pillai College of Arts, Commerce and Science, New Panvel",
+      "score": "8.67 CGPA"
+    }
+  ],
+
+  "languages": [ "English", "Hindi", "Bengali", "Assamese" ],
+
+  "contact": [
+    {
+      "label": "Email",
+      "text": "prahelikadutta98pd@outlook.com",
+      "url": "mailto:prahelikadutta98pd@outlook.com",
+      "canCopy": true
+    },
+    {
+      "label": "LinkedIn",
+      "text": "linkedin.com/in/prahelikadutta",
+      "url": "https://www.linkedin.com/in/prahelikadutta/"
+    },
+    {
+      "label": "GitHub",
+      "text": "github.com/PD0704",
+      "url": "https://github.com/PD0704"
+    }
+  ],
+
+  "outsideWork": {
+    "text": "When I'm away from the screen, I'm usually behind a camera, chasing light and framing scenes. See what I've shot on",
+    "link": {
+      "label": "Instagram @prahelika04",
+      "url": "https://www.instagram.com/prahelika04/"
+    }
+  }
+}
