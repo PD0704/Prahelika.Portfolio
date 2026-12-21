@@ -1,13 +1,13 @@
-using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Prahelika.Portfolio.Web.Models;
 
-namespace Prahelika.Portfolio.Web.Pages
+namespace Prahelika.Portfolio.Web.Pages;
+
+public class IndexModel(PortfolioContent content) : PageModel
 {
-    public class IndexModel : PageModel
-    {
-        public void OnGet()
-        {
+    public PortfolioContent Content { get; } = content;
 
-        }
+    public void OnGet()
+    {
     }
 }
