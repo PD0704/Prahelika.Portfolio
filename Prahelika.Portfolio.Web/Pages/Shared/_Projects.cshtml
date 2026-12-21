@@ -1,0 +1,37 @@
+﻿@model IReadOnlyList<Project>
+
+<section id="projects" class="section band-dark">
+    <div class="wrap">
+        <h2>Projects</h2>
+        <p class="lead">Personal work. Use the links to try it or read the code.</p>
+
+        <div class="project-grid">
+            @foreach (var project in Model)
+            {
+                <article class="card project" data-k="@project.Track.Key()">
+                    <p class="project-status">@project.Track.Label() · @project.Status</p>
+                    <h3>@project.Name</h3>
+                    <p class="project-sum">@project.Summary</p>
+
+                    <div class="more">
+                        <div>
+                            <ul>
+                                @foreach (var detail in project.Details)
+                                {
+                                    <li>@detail</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="plinks">
+                        @foreach (var link in project.Links)
+                        {
+                            <a href="@link.Url" target="_blank" rel="noopener">@link.Label<i aria-hidden="true">↗</i></a>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

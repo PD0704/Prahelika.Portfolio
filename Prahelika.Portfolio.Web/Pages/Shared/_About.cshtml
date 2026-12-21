@@ -1,0 +1,13 @@
+﻿@model Profile
+
+<section id="about" class="section">
+    <div class="wrap about">
+        <h2>@Model.AboutHeading</h2>
+        <div>
+            @foreach (var paragraph in Model.About)
+            {
+                <p>@paragraph</p>
+            }
+        </div>
+    </div>
+</section>

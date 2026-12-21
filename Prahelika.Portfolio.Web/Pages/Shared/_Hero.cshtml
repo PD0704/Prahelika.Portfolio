@@ -1,0 +1,54 @@
+﻿@model PortfolioContent
+
+<section id="top" class="hero band-dark" aria-label="Introduction">
+    <div class="wrap">
+        <div class="hero-top">
+            <div>
+                <p class="hello">Hello, I'm</p>
+                <h1>@Model.Profile.Name</h1>
+                <p class="role">@Model.Profile.Title · <u>.NET</u> and <u>XR</u></p>
+                <p class="intro">@Model.Profile.Intro</p>
+
+                <div class="btns">
+                    <a class="btn btn-solid" href="#projects">See my projects</a>
+                    <a class="btn" href="#contact">Contact me</a>
+                </div>
+
+                <div class="lens">
+                    <span id="lens-label">Focus the page on</span>
+                    <div class="seg" role="group" aria-labelledby="lens-label">
+                        <button type="button" data-f="all" aria-pressed="true">Both</button>
+                        <button type="button" data-f="net" aria-pressed="false">.NET</button>
+                        <button type="button" data-f="xr" aria-pressed="false">XR</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="view" id="view">
+                    <div class="cube" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <span class="corner tl"></span><span class="corner tr"></span>
+                    <span class="corner bl"></span><span class="corner br"></span>
+                    <small class="view-status">Surface detected</small>
+                </div>
+                <p class="ai-note">Built with the help of AI.</p>
+            </div>
+        </div>
+
+        <div class="stats">
+            @foreach (var stat in Model.Stats)
+            {
+                <div data-k="@stat.Track?.Key()">
+                    <b>
+                        @if (stat.Track is Track track)
+                        {
+                            <em>@track.Label()</em><text> · </text>
+                        }
+                        @stat.Heading
+                    </b>
+                    <span>@stat.Detail</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>

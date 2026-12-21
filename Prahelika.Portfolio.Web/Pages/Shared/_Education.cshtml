@@ -1,0 +1,26 @@
+﻿@model PortfolioContent
+
+<section id="education" class="section">
+    <div class="wrap">
+        <h2>Education and languages</h2>
+
+        <div class="edu-grid">
+            @foreach (var item in Model.Education)
+            {
+                <div class="card edu">
+                    <h3>@item.Heading</h3>
+                    <p>@item.Place</p>
+                    @if (item.Score is not null)
+                    {
+                        <p class="edu-score">@item.Score</p>
+                    }
+                </div>
+            }
+
+            <div class="card edu">
+                <h3>Languages</h3>
+                <p>@string.Join(", ", Model.Languages)</p>
+            </div>
+        </div>
+    </div>
+</section>

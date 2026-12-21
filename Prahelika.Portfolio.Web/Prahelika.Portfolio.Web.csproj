@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Content\" />
-    <Folder Include="Pages\Shared\" />
   </ItemGroup>
 
 </Project>
