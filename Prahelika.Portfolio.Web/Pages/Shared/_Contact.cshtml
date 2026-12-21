@@ -15,7 +15,7 @@
                     <a href="@item.Url" target="@(external ? "_blank" : null)" rel="@(external ? "noopener" : null)">@item.Text</a>
                     @if (item.CanCopy)
                     {
-                        <button type="button" class="btn btn-solid btn-small" data-copy="@item.Text">Copy</button>
+                        <button type="button" class="btn btn-solid btn-small" data-copy="@item.Text" aria-live="polite">Copy</button>
                     }
                 </div>
             }

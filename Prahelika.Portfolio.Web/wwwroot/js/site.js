@@ -98,3 +98,34 @@
         card.addEventListener("pointerleave", () => card.style.transform = "");
     });
 })();
+
+// Copy buttons, e.g. "Copy" next to the email address
+(() => {
+    const selectText = el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const selection = getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+    };
+
+    document.addEventListener("click", async e => {
+        const button = e.target.closest("button[data-copy]");
+        if (!button) return;
+
+        button.dataset.label ??= button.textContent;   // remember "Copy" the first time
+
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            button.textContent = "Copied ✓";
+        } catch {
+            // Clipboard blocked: select the address so the visitor can press Ctrl + C
+            const link = button.parentElement.querySelector("a");
+            if (link) selectText(link);
+            button.textContent = "Press Ctrl + C";
+        }
+
+        clearTimeout(button.resetTimer);
+        button.resetTimer = setTimeout(() => button.textContent = button.dataset.label, 1800);
+    });
+})();
