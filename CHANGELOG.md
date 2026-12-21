@@ -16,3 +16,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Experience rows and project cards reveal their details on hover, tap or keyboard focus.
 - Focus switch (Both, .NET, XR) dims the other track across the page.
 - Links ending in ?focus=net or ?focus=xr open the page focused on that track.
+- Sections ease into view while scrolling, and skill and project cards tilt under the mouse. Both switch off when the device asks for reduced motion.

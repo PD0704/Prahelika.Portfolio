@@ -792,6 +792,24 @@ a {
         color: var(--ink);
     }
 
+/* ---------- Scroll reveal (the class is only added by JavaScript) ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+    .reveal.in {
+        opacity: 1;
+        transform: none;
+    }
+
+/* ---------- Card tilt ---------- */
+.tilt {
+    transition: transform .2s ease-out, border-color var(--ease), box-shadow var(--ease);
+    will-change: transform;
+}
+
 /* ---------- Focus switch: dim the other track ---------- */
 [data-k] {
     transition: opacity .4s ease, filter .4s ease;
