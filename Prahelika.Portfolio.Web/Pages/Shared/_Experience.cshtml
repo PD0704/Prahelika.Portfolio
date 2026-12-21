@@ -3,7 +3,7 @@
 <section id="experience" class="section experience">
     <div class="wrap">
         <h2>Experience</h2>
-        <p class="lead">Client projects I built or led as a professional developer.</p>
+        <p class="lead">Client projects I built or led as a professional developer. Hover over one, or tap it, to see the details.</p>
 
         <div class="job">
             <div class="job-side">
@@ -15,7 +15,7 @@
             <div>
                 @foreach (var item in Model.Experience)
                 {
-                    <article class="exp" data-k="@item.Track.Key()">
+                    <article class="exp" tabindex="0" data-k="@item.Track.Key()">
                         <div class="exp-head">
                             <h3>@item.Name</h3>
                             <span class="tag">@item.Track.Label()</span>

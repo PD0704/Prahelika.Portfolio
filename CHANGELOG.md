@@ -13,3 +13,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Hero section with name, role, intro, buttons, focus switch, 3D view placeholder and stats row.
 - Responsive layout for phones from 360 px wide up to large screens.
 - About, skills, experience, projects, education and contact sections, all built from portfolio.json.
+- Experience rows and project cards reveal their details on hover, tap or keyboard focus.
