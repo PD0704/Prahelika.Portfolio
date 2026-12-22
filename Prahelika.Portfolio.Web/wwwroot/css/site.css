@@ -64,6 +64,10 @@ a {
     margin: 0 0 36px;
 }
 
+main:focus {
+    outline: none;
+}
+
 /* ---------- Skip link ---------- */
 .skip {
     position: absolute;
