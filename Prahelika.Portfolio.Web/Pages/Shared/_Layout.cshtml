@@ -37,7 +37,12 @@
     <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
     <meta name="theme-color" content="#0e0e10" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    @{
+        const string fontsUrl = "https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap";
+    }
+    <link rel="preload" as="style" href="@fontsUrl" />
+    <link rel="stylesheet" href="@fontsUrl" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="@fontsUrl" /></noscript>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />

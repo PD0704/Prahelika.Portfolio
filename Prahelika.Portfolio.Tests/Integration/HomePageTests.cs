@@ -103,6 +103,7 @@ public class HomePageTests(WebApplicationFactory<Program> factory)
     [InlineData("/images/og-image.png", "image/png")]
     [InlineData("/favicon.svg", "image/svg+xml")]
     [InlineData("/apple-touch-icon.png", "image/png")]
+    [InlineData("/lib/three/three.module.js", "text/javascript")]
     public async Task Preview_image_and_icons_are_served(string path, string mediaType)
     {
         var response = await CreateClient().GetAsync(path);
