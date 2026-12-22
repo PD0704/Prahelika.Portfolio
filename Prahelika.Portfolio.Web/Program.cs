@@ -42,4 +42,20 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
+// robots.txt: lets search engines in and points them to the sitemap
+app.MapGet("/robots.txt", (HttpContext http, IOptions<PortfolioOptions> options) =>
+    Results.Text(
+        $"User-agent: *\nAllow: /\n\nSitemap: {SiteUrl.For(http, options.Value)}/sitemap.xml\n",
+        "text/plain"));
+
+// sitemap.xml: the list of pages for search engines (just the home page)
+app.MapGet("/sitemap.xml", (HttpContext http, IOptions<PortfolioOptions> options) =>
+    Results.Text(
+        $"""
+        <?xml version="1.0" encoding="UTF-8"?>
+        <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>{SiteUrl.For(http, options.Value)}/</loc></url>
+        </urlset>
+        """,
+        "application/xml"));
 app.Run();
