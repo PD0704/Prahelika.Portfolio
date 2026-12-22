@@ -9,6 +9,7 @@
   <ItemGroup>
     <Folder Include="Content\" />
     <Folder Include="wwwroot\images\" />
+    <Folder Include="wwwroot\lib\three\" />
   </ItemGroup>
 
 </Project>
