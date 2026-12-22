@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-23
+
+First public release. Live at https://prahelika-portfolio.onrender.com
+
 ### Added
 - Shared layout with a sticky navigation bar, footer and scroll progress line.
 - Skip-to-content link for keyboard users.
@@ -26,3 +30,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Docker image for deployment.
 - Custom "page not found" page.
 - /health endpoint for uptime checks.
+
+[Unreleased]: https://github.com/PD0704/Prahelika.Portfolio/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/PD0704/Prahelika.Portfolio/releases/tag/v1.0.0
