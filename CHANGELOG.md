@@ -21,3 +21,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Copy button next to the email address.
 - Page description, link-preview tags and a preview image for LinkedIn, WhatsApp and other apps.
 - Site icon, robots.txt and sitemap.xml.
+- Accessibility: links that open a new tab say so to screen readers, decorative symbols are hidden from them, and the skip link moves keyboard focus to the content.

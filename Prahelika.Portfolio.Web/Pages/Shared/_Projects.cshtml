@@ -27,7 +27,7 @@
                     <div class="plinks">
                         @foreach (var link in project.Links)
                         {
-                            <a href="@link.Url" target="_blank" rel="noopener">@link.Label<i aria-hidden="true">↗</i></a>
+                            <a href="@link.Url" target="_blank" rel="noopener">@link.Label<span class="sr-only"> (opens in a new tab)</span><i aria-hidden="true">↗</i></a>
                         }
                     </div>
                 </article>

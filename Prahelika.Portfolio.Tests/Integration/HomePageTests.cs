@@ -126,4 +126,20 @@ public class HomePageTests(WebApplicationFactory<Program> factory)
 
         Assert.Contains("<loc>https://localhost/</loc>", xml);
     }
+
+    [Fact]
+    public async Task Every_new_tab_link_is_safe_and_announced()
+    {
+        var html = await GetHomePageHtml();
+
+        var links = Regex.Matches(html, "<a [^>]*target=\"_blank\"[^>]*>.*?</a>", RegexOptions.Singleline)
+                         .Select(m => m.Value).ToList();
+
+        Assert.NotEmpty(links);
+        Assert.All(links, link =>
+        {
+            Assert.Contains("rel=\"noopener\"", link);         // the new tab can't control your page
+            Assert.Contains("(opens in a new tab)", link);     // screen readers are told
+        });
+    }
 }
