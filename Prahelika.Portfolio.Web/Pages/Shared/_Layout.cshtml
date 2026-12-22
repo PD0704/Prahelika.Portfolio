@@ -1,9 +1,42 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.Extensions.Options
+@using Prahelika.Portfolio.Web.Services
+@inject IOptions<PortfolioOptions> PortfolioSettings
+@{
+    var siteUrl = SiteUrl.For(Context, PortfolioSettings.Value);
+    var pageUrl = siteUrl + Context.Request.Path;
+    var title = ViewData["Title"] is string t ? $"{t} · Prahelika Dutta" : "Prahelika Dutta · .NET and XR Developer";
+    var description = ViewData["Description"] as string
+        ?? "Software developer building ASP.NET Core backends and Unity AR apps. Experience, projects and contact details.";
+}
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@(ViewData["Title"] is string title ? $"{title} · Prahelika Dutta" : "Prahelika Dutta · .NET and XR Developer")</title>
+    <title>@title</title>
+    <meta name="description" content="@description" />
+    <link rel="canonical" href="@pageUrl" />
+    @if (ViewData["NoIndex"] is true)
+    {
+        <meta name="robots" content="noindex" />
+    }
+
+    <!-- Link previews (LinkedIn, WhatsApp, Slack, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prahelika Dutta" />
+    <meta property="og:title" content="@title" />
+    <meta property="og:description" content="@description" />
+    <meta property="og:url" content="@pageUrl" />
+    <meta property="og:image" content="@siteUrl/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Prahelika Dutta, Software Developer, .NET and XR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Icons and browser colour -->
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="~/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0e0e10" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />

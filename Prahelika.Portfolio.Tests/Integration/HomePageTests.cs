@@ -89,4 +89,41 @@ public class HomePageTests(WebApplicationFactory<Program> factory)
         Assert.NotNull(error);
         Assert.Contains("not found", error.ToString());
     }
+
+    [Fact]
+    public async Task Home_page_has_a_description_and_a_preview_image()
+    {
+        var html = await GetHomePageHtml();
+
+        Assert.Contains("<meta name=\"description\"", html);
+        Assert.Contains("property=\"og:image\" content=\"https://localhost/images/og-image.png\"", html);
+    }
+
+    [Theory]
+    [InlineData("/images/og-image.png", "image/png")]
+    [InlineData("/favicon.svg", "image/svg+xml")]
+    [InlineData("/apple-touch-icon.png", "image/png")]
+    public async Task Preview_image_and_icons_are_served(string path, string mediaType)
+    {
+        var response = await CreateClient().GetAsync(path);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(mediaType, response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Fact]
+    public async Task Robots_txt_points_to_the_sitemap()
+    {
+        var text = await CreateClient().GetStringAsync("/robots.txt");
+
+        Assert.Contains("Sitemap: https://localhost/sitemap.xml", text);
+    }
+
+    [Fact]
+    public async Task Sitemap_lists_the_home_page()
+    {
+        var xml = await CreateClient().GetStringAsync("/sitemap.xml");
+
+        Assert.Contains("<loc>https://localhost/</loc>", xml);
+    }
 }

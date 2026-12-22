@@ -19,3 +19,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Sections ease into view while scrolling, and skill and project cards tilt under the mouse. Both switch off when the device asks for reduced motion.
 - Interactive 3D AR view in the hero: drag to orbit, tap the floor to place anchors. Falls back to a CSS cube when WebGL isn't available.
 - Copy button next to the email address.
+- Page description, link-preview tags and a preview image for LinkedIn, WhatsApp and other apps.
+- Site icon, robots.txt and sitemap.xml.
