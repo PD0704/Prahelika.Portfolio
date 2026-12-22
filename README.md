@@ -1,5 +1,7 @@
 # Prahelika.Portfolio
 
+[![CI](https://github.com/PD0704/Prahelika.Portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/PD0704/Prahelika.Portfolio/actions/workflows/ci.yml)
+
 My career portfolio website, built with **ASP.NET Core 10 Razor Pages**.
 
 It presents my work as a software developer in two tracks, **.NET** and **XR**, with my experience, projects, education and contact details. Visitors can switch the page focus between the two tracks and interact with a small 3D AR-style scene.
