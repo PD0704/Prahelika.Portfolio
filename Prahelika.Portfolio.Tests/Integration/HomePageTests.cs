@@ -75,6 +75,7 @@ public class HomePageTests(WebApplicationFactory<Program> factory)
         var response = await CreateClient().GetAsync("/this-page-does-not-exist");
 
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Contains("Nothing anchored here", await response.Content.ReadAsStringAsync());
     }
 
     [Fact]
@@ -142,5 +143,14 @@ public class HomePageTests(WebApplicationFactory<Program> factory)
             Assert.Contains("rel=\"noopener\"", link);         // the new tab can't control your page
             Assert.Contains("(opens in a new tab)", link);     // screen readers are told
         });
+    }
+
+    [Fact]
+    public async Task Health_check_reports_healthy()
+    {
+        var response = await CreateClient().GetAsync("/health");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("Healthy", await response.Content.ReadAsStringAsync());
     }
 }
