@@ -1,4 +1,4 @@
-using Microsoft.Extensions.Options;
+﻿using Microsoft.Extensions.Options;
 using Prahelika.Portfolio.Web.Models;
 using Prahelika.Portfolio.Web.Services;
 
@@ -6,8 +6,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-
-builder.Services.AddHealthChecks();
+builder.Services.AddHealthChecks();                                   // NEW (5.3)
 
 // Portfolio content: path from appsettings.json, loaded once and shared by every page
 builder.Services.Configure<PortfolioOptions>(
@@ -33,11 +32,14 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+else
+{
+    // CHANGED: Render redirects http → https at its edge, so only redirect ourselves when running locally
+    app.UseHttpsRedirection();
+}
 
-// For "not found" and other error codes, show the NotFound page but keep the real status code
+// NEW (5.3): for "not found" and other error codes, show the NotFound page but keep the real status code
 app.UseStatusCodePagesWithReExecute("/NotFound");
-
-app.UseHttpsRedirection();
 
 app.UseRouting();
 
@@ -47,7 +49,7 @@ app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
 
-// Render calls this to check the site is running
+// NEW (5.3): Render calls this to check the site is running
 app.MapHealthChecks("/health");
 
 // robots.txt: lets search engines in and points them to the sitemap
@@ -66,4 +68,5 @@ app.MapGet("/sitemap.xml", (HttpContext http, IOptions<PortfolioOptions> options
         </urlset>
         """,
         "application/xml"));
+
 app.Run();
