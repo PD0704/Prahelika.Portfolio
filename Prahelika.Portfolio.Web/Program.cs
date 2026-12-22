@@ -8,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddHealthChecks();                                   // NEW (5.3)
 
+builder.Services.AddHealthChecks();
+
 // Portfolio content: path from appsettings.json, loaded once and shared by every page
 builder.Services.Configure<PortfolioOptions>(
     builder.Configuration.GetSection(PortfolioOptions.Section));
