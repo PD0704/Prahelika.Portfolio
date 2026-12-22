@@ -24,3 +24,5 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Accessibility: links that open a new tab say so to screen readers, decorative symbols are hidden from them, and the skip link moves keyboard focus to the content.
 - Faster first load: fonts no longer block the first paint, and Three.js is served from the site itself.
 - Docker image for deployment.
+- Custom "page not found" page.
+- /health endpoint for uptime checks.

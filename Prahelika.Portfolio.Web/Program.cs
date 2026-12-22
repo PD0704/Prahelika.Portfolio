@@ -7,6 +7,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorPages();
 
+builder.Services.AddHealthChecks();
+
 // Portfolio content: path from appsettings.json, loaded once and shared by every page
 builder.Services.Configure<PortfolioOptions>(
     builder.Configuration.GetSection(PortfolioOptions.Section));
@@ -32,6 +34,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// For "not found" and other error codes, show the NotFound page but keep the real status code
+app.UseStatusCodePagesWithReExecute("/NotFound");
+
 app.UseHttpsRedirection();
 
 app.UseRouting();
@@ -41,6 +46,9 @@ app.UseAuthorization();
 app.MapStaticAssets();
 app.MapRazorPages()
    .WithStaticAssets();
+
+// Render calls this to check the site is running
+app.MapHealthChecks("/health");
 
 // robots.txt: lets search engines in and points them to the sitemap
 app.MapGet("/robots.txt", (HttpContext http, IOptions<PortfolioOptions> options) =>
