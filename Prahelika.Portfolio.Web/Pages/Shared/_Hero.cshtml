@@ -40,16 +40,20 @@
         <div class="stats">
             @foreach (var stat in Model.Stats)
             {
-                <div data-k="@stat.Track?.Key()">
-                    <b>
-                        @if (stat.Track is Track track)
-                        {
-                            <em>@track.Label()</em><text> · </text>
-                        }
-                        @stat.Heading
-                    </b>
-                    <span>@stat.Detail</span>
-                </div>
+                if (stat.Track is Track track)
+                {
+                    <div data-k="@track.Key()">
+                        <b><em>@track.Label()</em> · @stat.Heading</b>
+                        <span>@stat.Detail</span>
+                    </div>
+                }
+                else
+                {
+                    <div>
+                        <b>@stat.Heading</b>
+                        <span>@stat.Detail</span>
+                    </div>
+                }
             }
         </div>
     </div>

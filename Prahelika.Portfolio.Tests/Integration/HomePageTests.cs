@@ -1,0 +1,92 @@
+﻿using System.Net;
+using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
+using Prahelika.Portfolio.Web.Models;
+
+namespace Prahelika.Portfolio.Tests.Integration;
+
+// IClassFixture: one in-memory copy of the site is shared by every test in this class
+public class HomePageTests(WebApplicationFactory<Program> factory)
+    : IClassFixture<WebApplicationFactory<Program>>
+{
+    private HttpClient CreateClient() =>
+        factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost")
+        });
+
+    private async Task<string> GetHomePageHtml()
+    {
+        var response = await CreateClient().GetAsync("/");
+        response.EnsureSuccessStatusCode();
+        return await response.Content.ReadAsStringAsync();
+    }
+
+    [Fact]
+    public async Task Home_page_returns_html()
+    {
+        var response = await CreateClient().GetAsync("/");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    [Theory]
+    [InlineData("top")]
+    [InlineData("about")]
+    [InlineData("skills")]
+    [InlineData("experience")]
+    [InlineData("projects")]
+    [InlineData("education")]
+    [InlineData("contact")]
+    public async Task Home_page_has_every_section(string sectionId)
+    {
+        var html = await GetHomePageHtml();
+
+        Assert.Contains($"id=\"{sectionId}\"", html);
+    }
+
+    [Fact]
+    public async Task Home_page_shows_the_content_from_portfolio_json()
+    {
+        var html = await GetHomePageHtml();
+        var content = factory.Services.GetRequiredService<PortfolioContent>();
+
+        Assert.Contains(WebUtility.HtmlEncode(content.Profile.Name), html);
+        Assert.All(content.Experience, e => Assert.Contains(WebUtility.HtmlEncode(e.Name), html));
+        Assert.All(content.Projects, p => Assert.Contains(WebUtility.HtmlEncode(p.Name), html));
+    }
+
+    [Fact]
+    public async Task Every_track_marker_is_net_or_xr()
+    {
+        var html = await GetHomePageHtml();
+
+        var values = Regex.Matches(html, "data-k=\"([^\"]*)\"").Select(m => m.Groups[1].Value).ToList();
+
+        Assert.NotEmpty(values);
+        Assert.All(values, v => Assert.Contains(v, new[] { "net", "xr" }));
+    }
+
+    [Fact]
+    public async Task Unknown_page_returns_404()
+    {
+        var response = await CreateClient().GetAsync("/this-page-does-not-exist");
+
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+    }
+
+    [Fact]
+    public void Site_refuses_to_start_when_the_content_file_is_missing()
+    {
+        // A second copy of the site with a different setting, like changing appsettings.json
+        using var broken = factory.WithWebHostBuilder(builder =>
+            builder.UseSetting("Portfolio:ContentPath", "Content/does-not-exist.json"));
+
+        var error = Record.Exception(() => broken.CreateClient());
+
+        Assert.NotNull(error);
+        Assert.Contains("not found", error.ToString());
+    }
+}
